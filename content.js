@@ -53,7 +53,17 @@
   }
   load('site').then(data=>{
     if(!data||typeof data!=='object')return;
-    document.querySelectorAll('[data-copy]').forEach(n=>{if(typeof data[n.dataset.copy]==='string')n.textContent=data[n.dataset.copy];});
+    document.querySelectorAll('[data-copy]').forEach(n=>{
+      const value=data[n.dataset.copy];
+      if(typeof value!=='string')return;
+      if(n.dataset.copy==='headline'){
+        const split=value.search(/\bCCTV\b/i);
+        if(split>=0){
+          const before=value.slice(0,split).trimEnd();
+          n.replaceChildren(el('span','text-electrical',before),document.createTextNode(before?' ':''),el('span','text-security',value.slice(split)));
+        }else n.replaceChildren(el('span','text-electrical',value));
+      }else n.textContent=value;
+    });
     if(Array.isArray(data.services)){
       const articles=data.services.filter(x=>x&&typeof x.title==='string').map(x=>{
         const a=el('article','service-tile');const link=el('a',null,'Enquire about this service');link.href='#quote';
