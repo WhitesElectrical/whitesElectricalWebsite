@@ -136,3 +136,16 @@ footer h4 {
 #projects[hidden]{display:none}
 @media(max-width:760px){.we-section{padding:38px 16px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.service-grid,.project-grid{grid-template-columns:1fr}.photo-viewer{padding:43px 40px 12px}.napit-navbar-img{max-height:42px}}
 @media(prefers-reduced-motion:reduce){.photo-tile img{transition:none}}
+
+/* A fixed-height photo strip; expand only when the visitor chooses. */
+.photo-grid.photo-strip{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a2b4c0 transparent;gap:14px;padding:3px 3px 12px;overscroll-behavior-x:contain}
+.photo-strip .photo-tile{flex:0 0 calc((100% - 28px)/3);min-width:0;scroll-snap-align:start}
+.gallery-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.gallery-control,.gallery-expand{font:inherit;font-weight:650;cursor:pointer;border:1px solid #b9c9d3;background:#fff;color:#183653;border-radius:8px;padding:7px 14px;min-height:44px}
+.gallery-control:not(.gallery-pause){font-size:1.5rem;line-height:1;width:44px;padding:0}
+.gallery-control:disabled{opacity:.4;cursor:default}
+.gallery-expand{margin-left:auto;background:#173952;color:#fff;border-color:#173952}
+.gallery-control[hidden],.gallery-expand[hidden]{display:none}
+.gallery-control:focus-visible,.gallery-expand:focus-visible,.photo-strip:focus-visible{outline:3px solid #158a65;outline-offset:2px}
+@media(max-width:760px){.photo-grid.photo-strip{gap:10px}.photo-strip .photo-tile{flex-basis:calc((100% - 10px)/2)}}
+@media(max-width:480px){.photo-strip .photo-tile{flex-basis:84%}.gallery-toolbar{gap:6px}.gallery-control,.gallery-expand{padding:7px 10px}}
