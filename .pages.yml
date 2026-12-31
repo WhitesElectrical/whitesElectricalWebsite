@@ -1,0 +1,72 @@
+media:
+  input: images
+  output: /images
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: random
+  maxsize: 8MB
+content:
+  - name: gallery
+    label: Gallery photos
+    path: content/gallery.json
+    type: file
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: image
+        label: Photo
+        type: image
+        required: true
+      - name: alt
+        label: Photo description (not shown on photo)
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: [Electrical, Lighting, CCTV & security, Commercial, Other]
+        required: true
+  - name: projects
+    label: Projects
+    path: content/projects.json
+    type: file
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: title
+        label: Project name
+        type: string
+        required: true
+      - name: location
+        label: Town or area
+        type: string
+      - name: description
+        label: What work did we do?
+        type: text
+        required: true
+      - name: photos
+        label: Project photos
+        type: image
+        options:
+          multiple: true
+        required: true
+  - name: site
+    label: Website text and services
+    type: file
+    path: content/site.json
+    operations:
+      delete: false
+    fields:
+      - {name: headline, type: string, label: Homepage headline, required: true}
+      - {name: tagline, type: string, label: Tagline}
+      - {name: intro, type: text, label: Homepage introduction}
+      - {name: about, type: text, label: About the business}
+      - name: services
+        label: Services
+        type: object
+        list: true
+        fields:
+          - {name: title, type: string, required: true}
+          - {name: description, type: text, required: true}

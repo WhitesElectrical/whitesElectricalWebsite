@@ -33,28 +33,30 @@ if (quoteForm) {
         submitBtn.classList.toggle('d-none', currentStep !== totalSteps);
         
         // 3. Update Service-Specific Questions on Step 2
-        if (currentStep === 2) {
+        if (currentStep === 2 || currentStep === 1) {
             const serviceType = serviceTypeSelect.value;
             
             cctvOptions.classList.add('d-none');
             electricalOptions.classList.add('d-none');
             housingQuestion.classList.add('d-none');
 
-            document.querySelectorAll('#cctv-options input').forEach(el => el.required = false);
-            document.querySelectorAll('#electrical-options input').forEach(el => el.required = false);
+            document.querySelectorAll('#cctv-options input').forEach(el => { el.required = false; el.disabled = true; });
+            document.querySelectorAll('#electrical-options input').forEach(el => { el.required = false; el.disabled = true; });
             document.getElementById('house-size').required = false;
+            document.getElementById('house-size').disabled = true;
 
-            if (serviceType === 'cctv') {
+            if (currentStep === 2 && serviceType === 'cctv') {
                 cctvOptions.classList.remove('d-none');
-                document.querySelectorAll('#cctv-options input').forEach(el => el.required = true);
-            } else if (serviceType === 'electrical') {
+                document.querySelectorAll('#cctv-options input').forEach(el => { el.required = true; el.disabled = false; });
+            } else if (currentStep === 2 && serviceType === 'electrical') {
                 electricalOptions.classList.remove('d-none');
-                document.querySelectorAll('#electrical-options input').forEach(el => el.required = true);
+                document.querySelectorAll('#electrical-options input').forEach(el => { el.required = true; el.disabled = false; });
             }
 
-            if (serviceType === 'cctv' || serviceType === 'electrical' || serviceType === 'gates') {
+            if (currentStep === 2 && (serviceType === 'cctv' || serviceType === 'electrical' || serviceType === 'commercial' || serviceType === 'ev')) {
                 housingQuestion.classList.remove('d-none');
                 document.getElementById('house-size').required = true;
+                document.getElementById('house-size').disabled = false;
             }
         }
         
@@ -80,7 +82,8 @@ if (quoteForm) {
         
         if (isValid) {
             quoteForm.classList.remove('was-validated');
-            currentStep++;
+            const noScope = ['maintenance','other'].includes(serviceTypeSelect.value);
+            currentStep = currentStep === 1 && noScope ? 3 : currentStep + 1;
             updateFormVisibility();
         } else {
             quoteForm.classList.add('was-validated');
@@ -89,7 +92,8 @@ if (quoteForm) {
 
     prevBtn.addEventListener('click', () => {
         quoteForm.classList.remove('was-validated');
-        currentStep--;
+        const noScope = ['maintenance','other'].includes(serviceTypeSelect.value);
+        currentStep = currentStep === 3 && noScope ? 1 : currentStep - 1;
         updateFormVisibility();
     });
 
@@ -122,7 +126,8 @@ if (quoteForm) {
             body: formData
         })
         .then(async (response) => {
-            if (response.status === 200) {
+            const result = await response.json();
+            if (response.ok && result.success === true) {
                 const name = document.getElementById('name').value;
                 
                 // 1. Set message and styling

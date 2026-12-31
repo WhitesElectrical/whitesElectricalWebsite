@@ -1,0 +1,32 @@
+{
+  "headline": "Whites Electrical, CCTV & Security",
+  "tagline": "Secure Today. Powered Tomorrow.",
+  "intro": "Professional electrical and security installations for homes, businesses and developers across Malvern and the surrounding areas.",
+  "about": "Whites Electrical, CCTV and Security Ltd provides electrical installations, inspection and testing, CCTV and security solutions for homes and businesses. As a NAPIT-registered electrical contractor, we work with homeowners, landlords, builders and developers throughout Malvern and the surrounding areas.",
+  "services": [
+    {
+      "title": "Electrical installations",
+      "description": "Full and partial rewires, consumer unit upgrades, lighting, power, fault finding and repairs."
+    },
+    {
+      "title": "CCTV & security",
+      "description": "Uniview and Hikvision CCTV systems, remote viewing, intelligent detection, alarms and video doorbells."
+    },
+    {
+      "title": "Commercial & developer projects",
+      "description": "Electrical installations and security solutions for renovations, new developments, commercial premises and landlords."
+    },
+    {
+      "title": "Electrical inspection & testing",
+      "description": "Electrical installation condition reports (EICRs), inspection, testing and remedial works."
+    },
+    {
+      "title": "EV charging",
+      "description": "Electric vehicle charge point installation, upgrades and replacement."
+    },
+    {
+      "title": "Maintenance",
+      "description": "CCTV system servicing, camera cleaning, system health checks and electrical maintenance."
+    }
+  ]
+}

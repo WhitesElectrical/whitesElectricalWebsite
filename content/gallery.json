@@ -1,0 +1,92 @@
+[
+  {
+    "image": "/images/main1.webp",
+    "alt": "Kitchen lighting",
+    "category": "Lighting"
+  },
+  {
+    "image": "/images/galleryimg2.webp",
+    "alt": "Outdoor security camera",
+    "category": "CCTV & security"
+  },
+  {
+    "image": "/images/galleryimg3.webp",
+    "alt": "External security camera",
+    "category": "CCTV & security"
+  },
+  {
+    "image": "/images/galleryimg4.webp",
+    "alt": "Consumer unit wiring",
+    "category": "Electrical"
+  },
+  {
+    "image": "/images/galleryimg5.webp",
+    "alt": "Kitchen installation",
+    "category": "Lighting"
+  },
+  {
+    "image": "/images/galleryimg6.webp",
+    "alt": "Illuminated bathroom mirror",
+    "category": "Lighting"
+  },
+  {
+    "image": "/images/galleryimg7.webp",
+    "alt": "Interior ceiling lights",
+    "category": "Lighting"
+  },
+  {
+    "image": "/images/galleryimg8.webp",
+    "alt": "Stairway pendant lighting",
+    "category": "Lighting"
+  },
+  {
+    "image": "/images/galleryimg9.webp",
+    "alt": "Consumer unit installation",
+    "category": "Electrical"
+  },
+  {
+    "image": "/images/galleryimg10.webp",
+    "alt": "External wall light",
+    "category": "Lighting"
+  },
+  {
+    "image": "/images/galleryimg11.webp",
+    "alt": "CCTV equipment",
+    "category": "CCTV & security"
+  },
+  {
+    "image": "/images/galleryimg12.webp",
+    "alt": "External conduit",
+    "category": "Electrical"
+  },
+  {
+    "image": "/images/galleryimg13.webp",
+    "alt": "Kitchen spotlights",
+    "category": "Lighting"
+  },
+  {
+    "image": "/images/galleryimg14.webp",
+    "alt": "Open-plan kitchen lighting",
+    "category": "Lighting"
+  },
+  {
+    "image": "/images/galleryimg15.webp",
+    "alt": "Whites Electrical van on site",
+    "category": "Other"
+  },
+  {
+    "image": "/images/galleryimg16.webp",
+    "alt": "Commercial interior lighting",
+    "category": "Commercial"
+  },
+  {
+    "image": "/images/galleryimg17.webp",
+    "alt": "Commercial interior installation",
+    "category": "Commercial"
+  },
+  {
+    "image": "/images/galleryimg.webp",
+    "alt": "Security camera close-up",
+    "category": "CCTV & security"
+  }
+]
