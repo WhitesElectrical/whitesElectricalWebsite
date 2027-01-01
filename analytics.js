@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const id = 'G-SBJLPC99GF';
+  const id = 'G-LCF0MTVK7R';
   if (location.protocol !== 'https:' || !['whiteselectrical.co.uk','www.whiteselectrical.co.uk'].includes(location.hostname)) return;
   const key = 'whites-analytics-' + id;
   const panel = document.getElementById('analytics-choice');
