@@ -1,32 +1,54 @@
 {
   "headline": "Whites Electrical, CCTV & Security Ltd",
   "tagline": "Secure Today. Powered Tomorrow.",
-  "intro": "Professional electrical and security installations for homes, businesses and developers across Malvern and the surrounding areas.",
-  "about": "Whites Electrical, CCTV and Security Ltd provides electrical installations, inspection and testing, CCTV and security solutions for homes and businesses. As a NAPIT-registered electrical contractor, we work with homeowners, landlords, builders and developers throughout Malvern and the surrounding areas.",
+  "intro": "Electrical, CCTV and security installations for homes, businesses and developers in Malvern, Worcester and the surrounding areas.",
+  "about": "Whites Electrical, CCTV and Security Ltd is a NAPIT-registered electrical contractor based in Malvern. We carry out electrical installation, inspection and testing, CCTV and security work for homeowners, landlords, businesses and property developers. We focus on neat installations, clear communication and practical solutions suited to each property.",
   "services": [
     {
       "title": "Electrical installations",
-      "description": "Full and partial rewires, consumer unit upgrades, lighting, power, fault finding and repairs."
+      "description": "Full and partial rewires, consumer unit upgrades, sockets, power and fault finding.",
+      "enquiry": "electrical"
+    },
+    {
+      "title": "Lighting",
+      "description": "Interior and exterior lighting, downlights, feature lighting and garden lighting.",
+      "enquiry": "electrical"
     },
     {
       "title": "CCTV & security",
-      "description": "Uniview and Hikvision CCTV systems, remote viewing, intelligent detection, alarms and video doorbells."
+      "description": "CCTV, intruder alarms, video doorbells and access control, with remote viewing options.",
+      "enquiry": "cctv"
     },
     {
       "title": "Commercial & developer projects",
-      "description": "Electrical installations and security solutions for renovations, new developments, commercial premises and landlords."
+      "description": "Electrical and security installations for renovations, developments and commercial spaces.",
+      "enquiry": "commercial"
     },
     {
-      "title": "Electrical inspection & testing",
-      "description": "Electrical installation condition reports (EICRs), inspection, testing and remedial works."
+      "title": "Inspection & testing",
+      "description": "EICRs for homeowners, landlords and businesses, plus electrical remedial work.",
+      "enquiry": "electrical"
     },
     {
       "title": "EV charging",
-      "description": "Electric vehicle charge point installation, upgrades and replacement."
+      "description": "Electric vehicle charge point installations, replacements and upgrades.",
+      "enquiry": "ev"
+    },
+    {
+      "title": "Data & Wi-Fi networks",
+      "description": "Structured cabling, Wi-Fi access points and network equipment for homes and businesses.",
+      "enquiry": "other"
     },
     {
       "title": "Maintenance",
-      "description": "CCTV system servicing, camera cleaning, system health checks and electrical maintenance."
+      "description": "CCTV servicing, camera cleaning, system health checks and electrical maintenance.",
+      "enquiry": "maintenance"
     }
-  ]
+  ],
+  "hero_image": "/images/hero.webp",
+  "commercial_image": "/images/galleryimg16.webp",
+  "commercial_heading": "A reliable electrical partner for your next development.",
+  "commercial_intro": "From renovations and multi-property projects to hospitality and commercial premises, we work alongside developers, builders and business owners to plan and deliver electrical and security installations.",
+  "maintenance_heading": "Keep your security system working when it matters.",
+  "maintenance_intro": "Ask us about planned CCTV and security maintenance. Regular servicing can help identify faults, keep camera images clear and check that your recording and remote-viewing equipment are working as intended."
 }

@@ -25,7 +25,7 @@ content:
         label: Category
         type: select
         options:
-          values: [Electrical, Lighting, CCTV & security, Commercial, Other]
+          values: [Electrical, Lighting, CCTV & security, Commercial, EV charging, Data & networking, Other]
         required: true
   - name: projects
     label: Projects
@@ -63,6 +63,12 @@ content:
       - {name: tagline, type: string, label: Tagline}
       - {name: intro, type: text, label: Homepage introduction}
       - {name: about, type: text, label: About the business}
+      - {name: hero_image, type: image, label: Homepage main photo}
+      - {name: commercial_heading, type: string, label: Commercial section heading}
+      - {name: commercial_intro, type: text, label: Commercial section text}
+      - {name: commercial_image, type: image, label: Commercial section photo}
+      - {name: maintenance_heading, type: string, label: Maintenance section heading}
+      - {name: maintenance_intro, type: text, label: Maintenance section text}
       - name: services
         label: Services
         type: object
@@ -70,3 +76,8 @@ content:
         fields:
           - {name: title, type: string, required: true}
           - {name: description, type: text, required: true}
+          - name: enquiry
+            label: Quote form category
+            type: select
+            options:
+              values: [electrical, cctv, commercial, ev, maintenance, other]

@@ -8,6 +8,13 @@
     return /^images\/(?!.*(?:\.\.))[^?#]+\.(jpg|jpeg|png|webp|gif)$/i.test(clean) ? clean : null;
   };
   const load = async (name) => { const res=await fetch('content/'+name+'.json',{cache:'no-cache'}); if(!res.ok) throw Error(name); return res.json(); };
+  const menu=document.querySelector('.site-menu-toggle'), navigation=$('site-navigation');
+  if(menu&&navigation){
+    const closeMenu=()=>{navigation.classList.remove('is-open');menu.setAttribute('aria-expanded','false');};
+    menu.addEventListener('click',()=>{const open=navigation.classList.toggle('is-open');menu.setAttribute('aria-expanded',String(open));});
+    navigation.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navigation.classList.contains('is-open')){closeMenu();menu.focus();}});
+  }
   const grid=$('gallery-grid'), filters=$('gallery-filters'), viewer=$('photo-viewer'), full=$('full-photo');
   let category='All', active=0, visible=[], returnFocus=null;
   function show(index){
@@ -54,7 +61,9 @@
   }
   function updateFilters(){
     filters.replaceChildren();
-    const cats=['All',...new Set([...grid.children].map(x=>x.dataset.category).filter(Boolean))];
+    const order=['Electrical','Lighting','CCTV & security','Commercial','EV charging','Data & networking','Other'];
+    const present=[...new Set([...grid.children].map(x=>x.dataset.category).filter(Boolean))];
+    const cats=['All',...order.filter(c=>present.includes(c)),...present.filter(c=>!order.includes(c))];
     if(!cats.includes(category)) category='All';
     cats.forEach(c=>{const b=el('button','filter-chip',c);b.type='button';b.onclick=()=>{category=c;applyFilter();};filters.append(b);});
     applyFilter();
@@ -102,6 +111,9 @@
     viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close();});
     viewer.addEventListener('close',()=>{if(returnFocus)returnFocus.focus();});
     viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(active-1);if(e.key==='ArrowRight')show(active+1);});
+    let touchX=0,touchY=0;
+    full.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY;},{passive:true});
+    full.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)show(active+(dx<0?1:-1));},{passive:true});
     load('gallery').then(items=>{
       if(!Array.isArray(items))return;
       grid.replaceChildren(...items.map(tile).filter(Boolean));updateFilters();
@@ -120,9 +132,12 @@
         }else n.replaceChildren(el('span','text-electrical',value));
       }else n.textContent=value;
     });
-    if(Array.isArray(data.services)){
+    document.querySelectorAll('[data-image]').forEach(n=>{
+      const path=media(data[n.dataset.image]);if(path)n.src=path;
+    });
+    if(Array.isArray(data.services)&&$('services-grid')){
       const articles=data.services.filter(x=>x&&typeof x.title==='string').map(x=>{
-        const a=el('article','service-tile');const link=el('a',null,'Enquire about this service');link.href='#quote';
+        const a=el('article','service-tile');const link=el('a',null,'Enquire now');link.href='#quote';if(typeof x.enquiry==='string')link.dataset.enquiry=x.enquiry;
         a.append(el('h3',null,x.title),el('p',null,x.description||''),link);return a;
       });
       $('services-grid').replaceChildren(...articles);

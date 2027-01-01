@@ -70,6 +70,18 @@ if (quoteForm) {
     
     updateFormVisibility();
 
+    document.addEventListener('click',event=>{
+        const link=event.target.closest('[data-enquiry]');
+        if(!link) return;
+        const value=link.dataset.enquiry;
+        if(!Array.from(serviceTypeSelect.options).some(option=>option.value===value)) return;
+        serviceTypeSelect.value=value;
+        quoteForm.classList.remove('was-validated');
+        currentStep=1;
+        isInitialLoad=true;
+        updateFormVisibility();
+    });
+
     // --- Step Navigation Logic ---
     nextBtn.addEventListener('click', () => {
         const currentStepElement = document.querySelector(`.step-${currentStep}`);
