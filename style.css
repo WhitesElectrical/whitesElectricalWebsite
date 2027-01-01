@@ -313,3 +313,6 @@ html{scroll-padding-top:82px}section[id]{scroll-margin-top:0}
 #analytics-choice div{display:flex;gap:10px;flex-wrap:wrap}
 #analytics-choice button{flex:1 1 120px;border:1px solid #183849;color:#183849;background:#fff;border-radius:24px;min-height:44px;font-size:.93rem;font-weight:600}
 #analytics-choice button:hover,#analytics-choice button:focus-visible{color:white;background:#183849}
+@media (max-width: 540px) {
+  #analytics-choice:not([hidden]) ~ a[href^="https://wa.me/"] {display:none!important}
+}
