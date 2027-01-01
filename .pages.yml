@@ -1,0 +1,88 @@
+media:
+  input: images
+  output: /images
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: random
+  maxsize: 8MB
+content:
+  - name: gallery
+    label: Gallery photos
+    path: content/gallery.json
+    type: file
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: image
+        label: Photo
+        type: image
+        required: true
+      - name: alt
+        label: Photo description (not shown on photo)
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: [Electrical, Lighting, CCTV & security, Commercial, EV charging, Data & networking, Other]
+        required: true
+  - name: projects
+    label: Projects
+    path: content/projects.json
+    type: file
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: title
+        label: Project name
+        type: string
+        required: true
+      - name: location
+        label: Project status or location
+        type: string
+      - name: description
+        label: What work did we do?
+        type: text
+        required: true
+      - name: photos
+        label: Project photos
+        type: image
+        options:
+          multiple: true
+        required: true
+      - name: captions
+        label: Photo captions (one per photo in the same order)
+        type: string
+        list: true
+  - name: site
+    label: Website text and services
+    type: file
+    path: content/site.json
+    operations:
+      delete: false
+    fields:
+      - {name: headline, type: string, label: Homepage headline, required: true}
+      - {name: tagline, type: string, label: Tagline}
+      - {name: intro, type: text, label: Homepage introduction}
+      - {name: about, type: text, label: About the business}
+      - {name: hero_image, type: image, label: Homepage main photo}
+      - {name: commercial_heading, type: string, label: Commercial section heading}
+      - {name: commercial_intro, type: text, label: Commercial section text}
+      - {name: commercial_image, type: image, label: Commercial section photo}
+      - {name: maintenance_heading, type: string, label: Maintenance section heading}
+      - {name: maintenance_intro, type: text, label: Maintenance section text}
+      - name: services
+        label: Services
+        type: object
+        list: true
+        fields:
+          - {name: title, type: string, required: true}
+          - {name: description, type: text, required: true}
+          - name: enquiry
+            label: Quote form category
+            type: select
+            options:
+              values: [electrical, cctv, commercial, ev, maintenance, network, other]
+
