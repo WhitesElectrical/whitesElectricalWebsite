@@ -67,11 +67,12 @@
             </p>
 
             <div id="quote-message" tabindex="-1" class="mt-4 text-center text-success fw-semibold d-none" role="alert"></div>
-            <form id="quote-form" action="https://api.web3forms.com/submit" method="POST" class="needs-validation" novalidate>
+            <form aria-describedby="enquiry-privacy" id="quote-form" action="https://api.web3forms.com/submit" method="POST" class="needs-validation" novalidate>
 
                 <input type="hidden" name="access_key" value="85c8b7c6-c257-4b10-b850-f4c33b03fefd">
                 <input type="hidden" name="from_name" value="Whites Electrical website">
                 <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">
+                <p id="enquiry-privacy" class="small text-secondary-emphasis mb-3">We use your details to reply and prepare your quote. Web3Forms sends your enquiry to our Outlook inbox. <a href="/privacy/" target="_blank" rel="noopener">Read our privacy notice<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
                 <div class="step step-1" data-step="1">
                     <h4 class="fw-bold mb-3" style="color: #1e3a8a;">1. What kind of service do you need?</h4>
                     <div class="mb-3">
@@ -181,8 +182,9 @@
                     </div>
 
                     <div class="mb-4">
-                        <label for="details" class="form-label text-secondary-emphasis">Project Details (e.g., specific location, urgency)</label>
-                        <textarea id="details" name="details" rows="4" class="form-control p-3" required aria-required="true"></textarea>
+                        <label for="details" class="form-label text-secondary-emphasis">Project details (area and urgency)</label>
+                        <p class="small text-secondary-emphasis mb-2" id="security-tip">Please leave out alarm codes, passwords and access instructions.</p>
+                        <textarea aria-describedby="security-tip" id="details" name="details" rows="4" class="form-control p-3" required aria-required="true"></textarea>
                         <div class="invalid-feedback">Please provide project details.</div>
                     </div>
                 </div>
@@ -212,7 +214,7 @@
     <div class="container">
         <div class="row g-4">
             <div class="col-md-4">
-                <h4 class="fs-5 fw-bold mb-3 ">Whites Electrical, CCTV and Security Ltd</h4>
+                <h4 class="fs-5 fw-bold mb-3 ">White's Electrical, CCTV and Security Ltd</h4>
                 <p class="text-secondary">Electrical, CCTV and security installations for homes, businesses and developers.</p>
                 <p class="small text-secondary mb-3">
                 <strong>Areas We Cover:</strong> Malvern, Worcester, Ledbury, Upton-upon-Severn, and the surrounding areas.
@@ -252,14 +254,17 @@
             </div>
         </div>
         <div class="mt-4 pt-3 border-top border-secondary text-center text-muted small">
-            &copy; Whites Electrical, CCTV and Security Ltd. All rights reserved.
+            &copy; White's Electrical, CCTV and Security Ltd<br>
+            Registered in England and Wales under company number <a class="text-reset" href="https://find-and-update.company-information.service.gov.uk/company/16870828">16870828</a>.<br>
+            Registered office at 32 Rothwell Road, Malvern, England, WR14 4HX.<br>
+            <a class="text-reset d-inline-block py-2" href="/privacy/">Privacy and cookies</a>
         </div>
     </div>
     <div class="text-center"><button type="button" id="analytics-settings" hidden>Analytics cookie settings</button></div>
 </footer>
 <aside hidden id="analytics-choice" aria-label="Analytics cookies">
     <strong>Help us improve our website</strong>
-    <p>May we use Google Analytics cookies to measure page visits, contact clicks and quote requests? You can change your choice in the footer at any time.</p>
+    <p>May we use Google Analytics cookies to measure page visits, contact clicks and quote requests? You can change your choice in the footer at any time. <a href="/privacy/" target="_blank" rel="noopener">Privacy and cookies<span class="visually-hidden"> (opens in a new tab)</span></a></p>
     <div><button type="button" id="analytics-yes">Allow analytics</button><button type="button" id="analytics-no">No thanks</button></div>
 </aside>
 
