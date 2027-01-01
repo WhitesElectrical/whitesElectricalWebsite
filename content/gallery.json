@@ -1,13 +1,113 @@
 [
   {
+    "image": "/images/fusebox-detail.webp",
+    "alt": "Row of protective devices in a FuseBox consumer unit",
+    "category": "Electrical"
+  },
+  {
+    "image": "/images/ev-brick.webp",
+    "alt": "Black EV charger with a wall-mounted connector on red brick",
+    "category": "EV charging"
+  },
+  {
+    "image": "/images/hikvision-wall.webp",
+    "alt": "Black Hikvision turret camera on an exterior wall bracket",
+    "category": "CCTV & security"
+  },
+  {
+    "image": "/images/kitchen-pendants.webp",
+    "alt": "Four glass pendant lights casting patterns on a kitchen ceiling",
+    "category": "Lighting"
+  },
+  {
+    "image": "/images/track-lights.webp",
+    "alt": "Black track spotlights along a timber ceiling beam",
+    "category": "Lighting"
+  },
+  {
+    "image": "/images/house-dusk.webp",
+    "alt": "Warm outdoor lighting highlighting stonework and bay windows at dusk",
+    "category": "Lighting"
+  },
+  {
+    "image": "/images/galleryimg8.webp",
+    "alt": "Stairway pendant lighting",
+    "category": "Lighting"
+  },
+  {
+    "image": "/images/bar-audio.webp",
+    "alt": "Wall speakers and CCTV camera above a timber-beamed bar",
+    "category": "Commercial"
+  },
+  {
+    "image": "/images/ceiling-fans.webp",
+    "alt": "Pair of white ceiling fans suspended from timber rafters",
+    "category": "Electrical"
+  },
+  {
+    "image": "/images/unv-turret.webp",
+    "alt": "Black UNV camera fitted beneath the guttering",
+    "category": "CCTV & security"
+  },
+  {
     "image": "/images/main1.webp",
     "alt": "Modern Kitchen lighting installation",
     "category": "Lighting"
   },
   {
+    "image": "/images/unv-brick.webp",
+    "alt": "Black UNV security camera mounted on brickwork",
+    "category": "CCTV & security"
+  },
+  {
+    "image": "/images/unv-ptz.webp",
+    "alt": "White and black UNV dual-lens camera fixed to a brick gable",
+    "category": "CCTV & security"
+  },
+  {
+    "image": "/images/driveway-lantern.webp",
+    "alt": "Traditional black lamp post beside wooden driveway gates",
+    "category": "Lighting"
+  },
+  {
+    "image": "/images/texecom-panel.webp",
+    "alt": "Texecom alarm keypad displaying Whites CCTV",
+    "category": "CCTV & security"
+  },
+  {
+    "image": "/images/pole-camera.webp",
+    "alt": "White PTZ security camera on a tall outdoor pole",
+    "category": "CCTV & security"
+  },
+  {
+    "image": "/images/board-wiring.webp",
+    "alt": "Detail of cable routing inside a consumer unit",
+    "category": "Electrical"
+  },
+  {
+    "image": "/images/outside-socket.webp",
+    "alt": "Outdoor switched socket with a blue hinged lid",
+    "category": "Electrical"
+  },
+  {
+    "image": "/images/terrace-speaker.webp",
+    "alt": "Black loudspeaker mounted under a covered terrace",
+    "category": "Commercial"
+  },
+  {
+    "image": "/images/bracket-ptz.webp",
+    "alt": "Outdoor PTZ camera on a white mounting arm",
+    "category": "CCTV & security"
+  },
+  {
     "image": "/images/galleryimg2.webp",
     "alt": "Outdoor security camera",
     "category": "CCTV & security"
+  },
+  {
+    "image": "/images/labelled-board.webp",
+    "alt": "Elucian consumer unit with individual circuit labels and surge protection",
+    "category": "Electrical"
   },
   {
     "image": "/images/galleryimg3.webp",
@@ -20,6 +120,16 @@
     "category": "Electrical"
   },
   {
+    "image": "/images/audio-mixer.webp",
+    "alt": "Yamaha mixer and amplifier installed behind a bar",
+    "category": "Commercial"
+  },
+  {
+    "image": "/images/oval-mirror.webp",
+    "alt": "Backlit oval mirror on white bathroom tiles",
+    "category": "Lighting"
+  },
+  {
     "image": "/images/galleryimg5.webp",
     "alt": "Kitchen installation",
     "category": "Lighting"
@@ -30,13 +140,13 @@
     "category": "Lighting"
   },
   {
-    "image": "/images/galleryimg7.webp",
-    "alt": "Interior ceiling lights",
+    "image": "/images/backlit-mirror.webp",
+    "alt": "Backlit rectangular bathroom mirror above a basin",
     "category": "Lighting"
   },
   {
-    "image": "/images/galleryimg8.webp",
-    "alt": "Stairway pendant lighting",
+    "image": "/images/galleryimg7.webp",
+    "alt": "Interior ceiling lights",
     "category": "Lighting"
   },
   {
@@ -45,14 +155,14 @@
     "category": "Electrical"
   },
   {
+    "image": "/images/hikvision-brick.webp",
+    "alt": "Black Hikvision turret camera mounted beneath the eaves",
+    "category": "CCTV & security"
+  },
+  {
     "image": "/images/galleryimg10.webp",
     "alt": "External wall light",
     "category": "Lighting"
-  },
-  {
-    "image": "/images/galleryimg11.webp",
-    "alt": "CCTV equipment",
-    "category": "CCTV & security"
   },
   {
     "image": "/images/galleryimg12.webp",

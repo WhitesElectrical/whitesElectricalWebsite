@@ -37,7 +37,7 @@
     {
       "title": "Data & Wi-Fi networks",
       "description": "Structured cabling, Wi-Fi access points and network equipment for homes and businesses.",
-      "enquiry": "other"
+      "enquiry": "network"
     },
     {
       "title": "Maintenance",
@@ -45,10 +45,10 @@
       "enquiry": "maintenance"
     }
   ],
-  "hero_image": "/images/hero.webp",
+  "hero_image": "/images/house-dusk.webp",
   "commercial_image": "/images/galleryimg16.webp",
-  "commercial_heading": "A reliable electrical partner for your next development.",
-  "commercial_intro": "From renovations and multi-property projects to hospitality and commercial premises, we work alongside developers, builders and business owners to plan and deliver electrical and security installations.",
+  "commercial_heading": "Electrical work for businesses and property developers",
+  "commercial_intro": "We work alongside builders and developers on flat conversions, refurbishments and commercial fit-outs across Malvern and Worcester. We plan electrical work around your build schedule, from first fix to handover.",
   "maintenance_heading": "Keep your security system working when it matters.",
   "maintenance_intro": "Ask us about planned CCTV and security maintenance. Regular servicing can help identify faults, keep camera images clear and check that your recording and remote-viewing equipment are working as intended."
 }

@@ -40,7 +40,7 @@ content:
         type: string
         required: true
       - name: location
-        label: Town or area
+        label: Project status or location
         type: string
       - name: description
         label: What work did we do?
@@ -52,6 +52,10 @@ content:
         options:
           multiple: true
         required: true
+      - name: captions
+        label: Photo captions (one per photo in the same order)
+        type: string
+        list: true
   - name: site
     label: Website text and services
     type: file
@@ -80,4 +84,5 @@ content:
             label: Quote form category
             type: select
             options:
-              values: [electrical, cctv, commercial, ev, maintenance, other]
+              values: [electrical, cctv, commercial, ev, maintenance, network, other]
+

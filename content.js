@@ -15,6 +15,7 @@
     navigation.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navigation.classList.contains('is-open')){closeMenu();menu.focus();}});
   }
+  if(!$('services-grid'))return;
   const grid=$('gallery-grid'), filters=$('gallery-filters'), viewer=$('photo-viewer'), full=$('full-photo');
   let category='All', active=0, visible=[], returnFocus=null;
   function show(index){
@@ -71,7 +72,21 @@
   function tile(item){
     const photo=media(item.image); if(!photo)return null;
     const b=el('button','photo-tile');b.type='button';b.dataset.category=item.category||'Other';b.dataset.photo=photo;b.dataset.alt=item.alt||'Completed installation';
-    const img=el('img');img.src=photo;img.alt=b.dataset.alt;img.loading='lazy';img.decoding='async';b.append(img);return b;
+    const img=el('img');img.dataset.src=photo;img.alt=b.dataset.alt;img.loading='lazy';img.decoding='async';b.append(img);return b;
+  }
+  const reveal=img=>{
+    if(img.dataset.src){img.src=img.dataset.src;delete img.dataset.src;}
+  };
+  const nearby=window.IntersectionObserver && new IntersectionObserver(entries=>{
+    entries.forEach(({target,isIntersecting})=>{
+      if(!isIntersecting)return;
+      reveal(target);nearby.unobserve(target);
+      const i=visible.indexOf(target.parentElement);
+      if(i>=0)visible.slice(i+1,i+3).forEach(tile=>reveal(tile.firstElementChild));
+    });
+  },{rootMargin:'600px 0px'});
+  function watchGallery(){
+    grid.querySelectorAll('img[data-src]').forEach(img=>nearby?nearby.observe(img):reveal(img));
   }
   if(grid&&viewer){
     updateFilters();
@@ -117,7 +132,7 @@
     load('gallery').then(items=>{
       if(!Array.isArray(items))return;
       grid.replaceChildren(...items.map(tile).filter(Boolean));updateFilters();
-    }).catch(()=>{});
+    }).catch(()=>{}).finally(watchGallery);
   }
   load('site').then(data=>{
     if(!data||typeof data!=='object')return;
@@ -153,8 +168,33 @@
       const pics=el('div','project-photos');
       (Array.isArray(x.photos)?x.photos:[]).forEach(path=>{const src=media(path);if(!src)return;const img=el('img');img.src=src;img.alt=x.title;img.loading='lazy';pics.append(img);});
       const body=el('div','project-copy');body.append(el('h3',null,x.title));if(x.location)body.append(el('p','project-location',x.location));body.append(el('p','project-description',x.description||''));
-      a.append(pics,body);list.append(a);
+      if(x.captions?.length===pics.children.length && pics.children.length>1){
+        a.classList.add('project-feature');
+        const figure=el('figure','project-view'), main=el('img'), caption=el('figcaption');
+        main.loading='lazy';
+        caption.setAttribute('aria-live','polite');
+        figure.append(main,caption);
+        const buttons=Array.from(pics.children,(img,i)=>{
+          const button=el('button');
+          button.type='button';
+          button.setAttribute('aria-label',x.captions[i]);
+          img.alt='';
+          img.replaceWith(button);
+          button.append(img);
+          button.onclick=()=>{
+            main.src=img.src;
+            main.alt=caption.textContent=x.captions[i];
+            buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+          };
+          return button;
+        });
+        buttons[buttons.length-1].click();
+        body.append(pics);
+        a.append(figure,body);
+      }else a.append(pics,body);
+      list.append(a);
     });
     $('projects').hidden=false;
+    if(location.hash==='#projects') $('projects').scrollIntoView();
   }).catch(()=>{});
 })();

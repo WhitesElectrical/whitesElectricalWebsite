@@ -4,7 +4,7 @@ let currentStep = 1;
 const totalSteps = 3;
 
 // Prevents the page from jumping to the form when it first loads or resets
-let isInitialLoad = true; 
+let isInitialLoad = true;
 
 // --- Quote Form Logic ---
 if (quoteForm) {
@@ -13,7 +13,7 @@ if (quoteForm) {
     const submitBtn = document.getElementById('submit-btn');
     const steps = document.querySelectorAll('.step');
     const serviceTypeSelect = document.getElementById('service-type');
-    
+
     const cctvOptions = document.getElementById('cctv-options');
     const electricalOptions = document.getElementById('electrical-options');
     const housingQuestion = document.getElementById('housing-question');
@@ -31,11 +31,11 @@ if (quoteForm) {
         prevBtn.classList.toggle('d-none', currentStep === 1);
         nextBtn.classList.toggle('d-none', currentStep === totalSteps);
         submitBtn.classList.toggle('d-none', currentStep !== totalSteps);
-        
+
         // 3. Update Service-Specific Questions on Step 2
         if (currentStep === 2 || currentStep === 1) {
             const serviceType = serviceTypeSelect.value;
-            
+
             cctvOptions.classList.add('d-none');
             electricalOptions.classList.add('d-none');
             housingQuestion.classList.add('d-none');
@@ -59,22 +59,31 @@ if (quoteForm) {
                 document.getElementById('house-size').disabled = false;
             }
         }
-        
+
         // Only scroll to the form if it's NOT the initial load/reset
         if (!isInitialLoad) {
-            quoteForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            quoteForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
-            isInitialLoad = false; 
+            isInitialLoad = false;
         }
     }
-    
+
     updateFormVisibility();
+    const request = new URLSearchParams(location.search);
+    const service = request.get("service");
+    if (service && Array.from(serviceTypeSelect.options).some(opt=>opt.value===service)) {
+        serviceTypeSelect.value=service;
+        if(service==="electrical" && request.get("scope")==="eicr")document.getElementById("extra-0").checked=true;
+        if(location.hash==="#quote")window.addEventListener("load",()=>document.getElementById("quote").scrollIntoView({behavior:"instant"}),{once:true});
+    }
 
     document.addEventListener('click',event=>{
         const link=event.target.closest('[data-enquiry]');
-        if(!link) return;
+        if(!link||sending) return;
         const value=link.dataset.enquiry;
         if(!Array.from(serviceTypeSelect.options).some(option=>option.value===value)) return;
+        quoteForm.classList.remove('was-validated');
+        document.getElementById('quote-message').classList.add('d-none');
         serviceTypeSelect.value=value;
         quoteForm.classList.remove('was-validated');
         currentStep=1;
@@ -86,15 +95,15 @@ if (quoteForm) {
     nextBtn.addEventListener('click', () => {
         const currentStepElement = document.querySelector(`.step-${currentStep}`);
         const inputs = currentStepElement.querySelectorAll('[required]');
-        
+
         let isValid = true;
         inputs.forEach(input => {
-            if (!input.checkValidity()) isValid = false;
+            if (!input.checkValidity()) {if(isValid)input.focus();isValid=false;}
         });
-        
+
         if (isValid) {
             quoteForm.classList.remove('was-validated');
-            const noScope = ['maintenance','other'].includes(serviceTypeSelect.value);
+            const noScope = ['maintenance','other','network'].includes(serviceTypeSelect.value);
             currentStep = currentStep === 1 && noScope ? 3 : currentStep + 1;
             updateFormVisibility();
         } else {
@@ -104,7 +113,7 @@ if (quoteForm) {
 
     prevBtn.addEventListener('click', () => {
         quoteForm.classList.remove('was-validated');
-        const noScope = ['maintenance','other'].includes(serviceTypeSelect.value);
+        const noScope = ['maintenance','other','network'].includes(serviceTypeSelect.value);
         currentStep = currentStep === 3 && noScope ? 1 : currentStep - 1;
         updateFormVisibility();
     });
@@ -113,65 +122,63 @@ if (quoteForm) {
         if (currentStep === 2) updateFormVisibility();
     });
 
-    // --- Final Submission Logic (Web3Forms) ---
-    quoteForm.addEventListener('submit', function(event) {
+    let sending=false;
+    function feedback(text,ok){
+        message.textContent=text;
+        message.classList.toggle('text-success',ok);
+        message.classList.toggle('text-danger',!ok);
+        message.classList.remove('d-none');
+        message.focus({preventScroll:true});
+        message.scrollIntoView({block:'center'});
+    }
+    const message = document.getElementById('quote-message');
+    quoteForm.addEventListener('input',()=>message.classList.add('d-none'));
+    quoteForm.addEventListener('submit',async event=>{
         event.preventDefault();
-        event.stopPropagation();
-
-        const form = event.target;
-        const messageElement = document.getElementById('quote-message');
-        const submitButton = form.querySelector('button[type="submit"]');
-
-        if (!form.checkValidity()) {
-            form.classList.add('was-validated');
+        if(sending||quoteForm.elements.botcheck.checked)return;
+        if(currentStep!==totalSteps){nextBtn.click();return;}
+        const details=document.getElementById('details');
+        details.setCustomValidity(details.value.trim()?'':'Please provide project details.');
+        if(!quoteForm.checkValidity()){
+            quoteForm.classList.add('was-validated');
+            quoteForm.querySelector(':invalid')?.focus();
             return;
         }
-
-        submitButton.disabled = true;
-        submitButton.textContent = 'Sending...';
-        form.classList.remove('was-validated');
-
-        const formData = new FormData(form);
-
-        fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            body: formData
-        })
-        .then(async (response) => {
-            const result = await response.json();
-            if (response.ok && result.success === true) {
-                const name = document.getElementById('name').value;
-                
-                // 1. Set message and styling
-                messageElement.textContent = `Thank you, ${name}! Your quote request has been sent successfully.`;
-                messageElement.classList.remove('d-none', 'text-danger');
-                messageElement.classList.add('text-success', 'alert', 'alert-success', 'm-3');
-
-                // 2. Reset form and return to Step 1
-                form.reset();
-                currentStep = 1;
-                isInitialLoad = true; // Set to true so updateFormVisibility doesn't scroll to form center
-                updateFormVisibility();
-
-                // 3. Scroll to the very top of the page
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                
-            } else {
-                messageElement.textContent = "Something went wrong. Please try again or call us.";
-                messageElement.classList.remove('d-none', 'text-success');
-                messageElement.classList.add('text-danger', 'alert', 'alert-danger', 'm-3');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        })
-        .catch(error => {
-            messageElement.textContent = "Could not connect. Please check your internet connection.";
-            messageElement.classList.remove('d-none', 'text-success');
-            messageElement.classList.add('text-danger', 'alert', 'alert-danger', 'm-3');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        })
-        .finally(() => {
-            submitButton.textContent = 'Submit for Free Quote';
-            submitButton.disabled = false;
-        });
+        quoteForm.classList.remove('was-validated');
+        const data=new FormData(quoteForm);
+        data.set('subject','Whites enquiry – '+serviceTypeSelect.selectedOptions[0].textContent);
+        data.set('service-type',serviceTypeSelect.selectedOptions[0].textContent);
+        const property=document.getElementById('house-size');
+        if(!property.disabled)data.set('house-size',property.selectedOptions[0].textContent);
+        const original=submitBtn.textContent;
+        const controller=new AbortController();
+        const timeout=setTimeout(()=>controller.abort(),20000);
+        sending=true;
+        submitBtn.disabled=prevBtn.disabled=true;
+        quoteForm.inert=true;
+        submitBtn.textContent='Sending…';
+        try{
+            const response=await fetch(quoteForm.action,{method:'POST',body:data,signal:controller.signal,headers:{Accept:'application/json'}});
+            if(!response.ok || (await response.json()).success!==true)throw Error('Unconfirmed');
+            quoteForm.reset();
+            currentStep=1;
+            isInitialLoad=true;
+            updateFormVisibility();
+            feedback('Thanks for your enquiry. We’ll be in touch to discuss the work.',true);
+        }catch{
+            feedback('We couldn’t confirm delivery. Your details are still below. Please try again or call 07882 326246.',false);
+        }finally{
+            clearTimeout(timeout);
+            quoteForm.inert=false;
+            submitBtn.textContent=original;
+            sending=false;
+            submitBtn.disabled=prevBtn.disabled=false;
+        }
     });
+    document.getElementById('details').addEventListener('input',e=>e.target.setCustomValidity(''));
+}
+if(quoteForm && 'IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+        document.body.classList.toggle('quote-visible',entry.isIntersecting);
+    }).observe(quoteForm);
 }
