@@ -158,7 +158,7 @@ if (quoteForm) {
         quoteForm.inert=true;
         submitBtn.textContent='Sending…';
         try{
-            const response=await fetch(quoteForm.action,{method:'POST',body:data,signal:controller.signal,headers:{Accept:'application/json'}});
+            const response=await fetch(quoteForm.action,{method:'POST',body:JSON.stringify(Object.fromEntries(data)),signal:controller.signal,headers:{'Content-Type':'application/json',Accept:'application/json'}});
             if(!response.ok || (await response.json()).success!==true)throw Error('Unconfirmed');
             quoteForm.reset();
             currentStep=1;
