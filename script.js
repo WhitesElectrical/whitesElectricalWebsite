@@ -160,6 +160,7 @@ if (quoteForm) {
         try{
             const response=await fetch(quoteForm.action,{method:'POST',body:JSON.stringify(Object.fromEntries(data)),signal:controller.signal,headers:{'Content-Type':'application/json',Accept:'application/json'}});
             if(!response.ok || (await response.json()).success!==true)throw Error('Unconfirmed');
+            document.dispatchEvent(new CustomEvent('whites-quote-sent',{detail:serviceTypeSelect.value}));
             quoteForm.reset();
             currentStep=1;
             isInitialLoad=true;
